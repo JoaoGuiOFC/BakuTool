@@ -1,0 +1,22 @@
+task fixCase {
+    doLast {
+        def dir = file("app/src/main/res/drawable")
+        if (dir.exists()) {
+            dir.listFiles().each { f ->
+                if (f.file && f.name.any { Character.isUpperCase(it as char) }) {
+                    println "Fixing case for ${f.name}"
+                    def temp = new File(f.parentFile, f.name + ".tmp")
+                    if (f.renameTo(temp)) {
+                        if (!temp.renameTo(new File(f.parentFile, f.name.toLowerCase()))) {
+                             println "Failed to rename ${temp.name} to lowercase"
+                        }
+                    } else {
+                        println "Failed to rename ${f.name} to tmp"
+                    }
+                }
+            }
+        } else {
+            println "Directory not found: ${dir.absolutePath}"
+        }
+    }
+}

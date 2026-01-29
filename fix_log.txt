@@ -1,0 +1,2 @@
+Starting fix
+Renamed Bakugan.png to bakugan.png
